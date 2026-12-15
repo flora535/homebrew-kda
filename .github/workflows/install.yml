@@ -1,0 +1,24 @@
+name: Verify public install
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  install:
+    runs-on: macos-15
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_ANALYTICS: 1
+      NONINTERACTIVE: 1
+    steps:
+      - name: Install the public formula and verify both entrypoints
+        run: |
+          set -euo pipefail
+          brew install flora535/kda/kdbx-ai
+          brew test flora535/kda/kdbx-ai
+          kda --version
+          kdbx-ai --version
+          kda verify "$(brew --prefix kdbx-ai)/libexec"
+          test "$(git -C "$(brew --repo flora535/kda)" rev-parse HEAD)" = "$GITHUB_SHA"
