@@ -22,6 +22,8 @@ jobs:
           persist-credentials: false
       - run: python3 -B -m unittest discover -s scripts
       - id: update
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: bash scripts/refresh.sh
   test:
     needs: check
@@ -39,7 +41,9 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.12'
-      - run: bash scripts/refresh.sh
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/refresh.sh
       - name: Test the proposed formula before publishing it
         run: |
           echo "$EXPECTED  Formula/kdbx-ai.rb" | shasum -a 256 -c -

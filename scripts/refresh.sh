@@ -3,7 +3,7 @@ set -euo pipefail
 repo=flora535/kdbx-ai
 meta="$RUNNER_TEMP/release.json"
 public_api() {
-    curl -qfsS --retry 3 "https://api.github.com/repos/$repo/$1"
+    gh api "repos/$repo/$1"
 }
 public_api "releases/latest" > "$meta"
 read -r version digest < <(python3 -B -c 'import json,sys
